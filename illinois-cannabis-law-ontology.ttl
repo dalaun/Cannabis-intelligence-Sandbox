@@ -1,0 +1,951 @@
+@prefix : <http://www.semanticweb.org/ontologies/illinois-cannabis-law#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<http://www.semanticweb.org/ontologies/illinois-cannabis-law> rdf:type owl:Ontology ;
+    dcterms:title "Illinois Cannabis Law Ontology" ;
+    dcterms:description "An OWL ontology representing the Illinois Cannabis Regulation and Tax Act (CRTA) domain including licenses, regulations, products, and compliance requirements" ;
+    dcterms:created "2026-01-09"^^xsd:date ;
+    owl:versionInfo "1.0" .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+:hasLicense rdf:type owl:ObjectProperty ;
+    rdfs:domain :LicenseHolder ;
+    rdfs:range :License ;
+    rdfs:label "has license" ;
+    rdfs:comment "Relates a license holder to their cannabis license" .
+
+:issuedBy rdf:type owl:ObjectProperty ;
+    rdfs:domain :License ;
+    rdfs:range :RegulatoryAuthority ;
+    rdfs:label "issued by" ;
+    rdfs:comment "Indicates which regulatory authority issued a license" .
+
+:hasViolation rdf:type owl:ObjectProperty ;
+    rdfs:domain :LicenseHolder ;
+    rdfs:range :Violation ;
+    rdfs:label "has violation" ;
+    rdfs:comment "Relates a license holder to violations committed" .
+
+:resultedInPenalty rdf:type owl:ObjectProperty ;
+    rdfs:domain :Violation ;
+    rdfs:range :Penalty ;
+    rdfs:label "resulted in penalty" ;
+    rdfs:comment "Links a violation to the penalty imposed" .
+
+:locatedIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :CannabisEstablishment ;
+    rdfs:range :Location ;
+    rdfs:label "located in" ;
+    rdfs:comment "Specifies the location of a cannabis establishment" .
+
+:hasZoningRestriction rdf:type owl:ObjectProperty ;
+    rdfs:domain :Location ;
+    rdfs:range :ZoningRestriction ;
+    rdfs:label "has zoning restriction" ;
+    rdfs:comment "Relates a location to applicable zoning restrictions" .
+
+:producesProduct rdf:type owl:ObjectProperty ;
+    rdfs:domain :CannabisEstablishment ;
+    rdfs:range :CannabisProduct ;
+    rdfs:label "produces product" ;
+    rdfs:comment "Indicates products produced by an establishment" .
+
+:sellsProduct rdf:type owl:ObjectProperty ;
+    rdfs:domain :Dispensary ;
+    rdfs:range :CannabisProduct ;
+    rdfs:label "sells product" ;
+    rdfs:comment "Indicates products sold by a dispensary" .
+
+:transportsProduct rdf:type owl:ObjectProperty ;
+    rdfs:domain :Transporter ;
+    rdfs:range :CannabisProduct ;
+    rdfs:label "transports product" ;
+    rdfs:comment "Indicates products transported by a licensed transporter" .
+
+:containsCannabinoid rdf:type owl:ObjectProperty ;
+    rdfs:domain :CannabisProduct ;
+    rdfs:range :Cannabinoid ;
+    rdfs:label "contains cannabinoid" ;
+    rdfs:comment "Specifies cannabinoids present in a cannabis product" .
+
+:hasTestResult rdf:type owl:ObjectProperty ;
+    rdfs:domain :CannabisProduct ;
+    rdfs:range :TestResult ;
+    rdfs:label "has test result" ;
+    rdfs:comment "Links a product to its laboratory test results" .
+
+:performedBy rdf:type owl:ObjectProperty ;
+    rdfs:domain :TestResult ;
+    rdfs:range :TestingLaboratory ;
+    rdfs:label "performed by" ;
+    rdfs:comment "Indicates which laboratory performed the test" .
+
+:subjectToTax rdf:type owl:ObjectProperty ;
+    rdfs:domain :CannabisProduct ;
+    rdfs:range :TaxRequirement ;
+    rdfs:label "subject to tax" ;
+    rdfs:comment "Relates a product to applicable tax requirements" .
+
+:hasCompliance rdf:type owl:ObjectProperty ;
+    rdfs:domain :LicenseHolder ;
+    rdfs:range :ComplianceRequirement ;
+    rdfs:label "has compliance" ;
+    rdfs:comment "Relates a license holder to compliance requirements" .
+
+:hasRecordKeepingObligation rdf:type owl:ObjectProperty ;
+    rdfs:domain :LicenseHolder ;
+    rdfs:range :RecordKeepingRequirement ;
+    rdfs:label "has record keeping obligation" ;
+    rdfs:comment "Specifies record keeping requirements for license holders" .
+
+:qualifiesFor rdf:type owl:ObjectProperty ;
+    rdfs:domain :SocialEquityApplicant ;
+    rdfs:range :SocialEquityProvision ;
+    rdfs:label "qualifies for" ;
+    rdfs:comment "Indicates social equity provisions an applicant qualifies for" .
+
+:sellsTo rdf:type owl:ObjectProperty ;
+    rdfs:domain :Dispensary ;
+    rdfs:range :Consumer ;
+    rdfs:label "sells to" ;
+    rdfs:comment "Indicates the type of consumer a dispensary sells to" .
+
+:requiresIdentification rdf:type owl:ObjectProperty ;
+    rdfs:domain :Consumer ;
+    rdfs:range :Identification ;
+    rdfs:label "requires identification" ;
+    rdfs:comment "Specifies required identification for consumers" .
+
+:trackedBy rdf:type owl:ObjectProperty ;
+    rdfs:domain :CannabisProduct ;
+    rdfs:range :TrackingSystem ;
+    rdfs:label "tracked by" ;
+    rdfs:comment "Indicates the tracking system used for a product" .
+
+:operatesUnder rdf:type owl:ObjectProperty ;
+    rdfs:domain :CannabisEstablishment ;
+    rdfs:range :OperatingAgreement ;
+    rdfs:label "operates under" ;
+    rdfs:comment "Links an establishment to its operating agreement" .
+
+#################################################################
+#    Data Properties
+#################################################################
+
+:licenseNumber rdf:type owl:DatatypeProperty ;
+    rdfs:domain :License ;
+    rdfs:range xsd:string ;
+    rdfs:label "license number" ;
+    rdfs:comment "Unique identifier for a cannabis license" .
+
+:issueDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :License ;
+    rdfs:range xsd:date ;
+    rdfs:label "issue date" ;
+    rdfs:comment "Date the license was issued" .
+
+:expirationDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :License ;
+    rdfs:range xsd:date ;
+    rdfs:label "expiration date" ;
+    rdfs:comment "Date the license expires" .
+
+:renewalDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :License ;
+    rdfs:range xsd:date ;
+    rdfs:label "renewal date" ;
+    rdfs:comment "Date the license must be renewed" .
+
+:licenseStatus rdf:type owl:DatatypeProperty ;
+    rdfs:domain :License ;
+    rdfs:range xsd:string ;
+    rdfs:label "license status" ;
+    rdfs:comment "Current status of the license (active, suspended, revoked, etc.)" .
+
+:annualFee rdf:type owl:DatatypeProperty ;
+    rdfs:domain :License ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "annual fee" ;
+    rdfs:comment "Annual fee required for the license" .
+
+:thcContent rdf:type owl:DatatypeProperty ;
+    rdfs:domain :CannabisProduct ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "THC content" ;
+    rdfs:comment "Tetrahydrocannabinol content as percentage" .
+
+:cbdContent rdf:type owl:DatatypeProperty ;
+    rdfs:domain :CannabisProduct ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "CBD content" ;
+    rdfs:comment "Cannabidiol content as percentage" .
+
+:productWeight rdf:type owl:DatatypeProperty ;
+    rdfs:domain :CannabisProduct ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "product weight" ;
+    rdfs:comment "Weight of the product in grams" .
+
+:batchNumber rdf:type owl:DatatypeProperty ;
+    rdfs:domain :CannabisProduct ;
+    rdfs:range xsd:string ;
+    rdfs:label "batch number" ;
+    rdfs:comment "Unique batch identifier for tracking" .
+
+:harvestDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :CannabisProduct ;
+    rdfs:range xsd:date ;
+    rdfs:label "harvest date" ;
+    rdfs:comment "Date the cannabis was harvested" .
+
+:testDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :TestResult ;
+    rdfs:range xsd:date ;
+    rdfs:label "test date" ;
+    rdfs:comment "Date the product was tested" .
+
+:passedTest rdf:type owl:DatatypeProperty ;
+    rdfs:domain :TestResult ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "passed test" ;
+    rdfs:comment "Indicates whether the product passed testing" .
+
+:contaminantLevel rdf:type owl:DatatypeProperty ;
+    rdfs:domain :TestResult ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "contaminant level" ;
+    rdfs:comment "Level of contaminants detected" .
+
+:taxRate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :TaxRequirement ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "tax rate" ;
+    rdfs:comment "Tax rate as percentage" .
+
+:violationDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Violation ;
+    rdfs:range xsd:date ;
+    rdfs:label "violation date" ;
+    rdfs:comment "Date the violation occurred" .
+
+:violationDescription rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Violation ;
+    rdfs:range xsd:string ;
+    rdfs:label "violation description" ;
+    rdfs:comment "Description of the violation" .
+
+:fineAmount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Penalty ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "fine amount" ;
+    rdfs:comment "Monetary fine amount in USD" .
+
+:suspensionDuration rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Penalty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "suspension duration" ;
+    rdfs:comment "Duration of license suspension in days" .
+
+:minimumDistance rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ZoningRestriction ;
+    rdfs:range xsd:integer ;
+    rdfs:label "minimum distance" ;
+    rdfs:comment "Minimum distance in feet from restricted locations" .
+
+:purchaseLimit rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Consumer ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "purchase limit" ;
+    rdfs:comment "Maximum purchase amount in grams per transaction" .
+
+:cultivationAreaSize rdf:type owl:DatatypeProperty ;
+    rdfs:domain :CultivationCenter ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "cultivation area size" ;
+    rdfs:comment "Size of cultivation area in square feet" .
+
+:employeeCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :CannabisEstablishment ;
+    rdfs:range xsd:integer ;
+    rdfs:label "employee count" ;
+    rdfs:comment "Number of employees" .
+
+:minimumAge rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Consumer ;
+    rdfs:range xsd:integer ;
+    rdfs:label "minimum age" ;
+    rdfs:comment "Minimum age requirement" .
+
+:recordRetentionPeriod rdf:type owl:DatatypeProperty ;
+    rdfs:domain :RecordKeepingRequirement ;
+    rdfs:range xsd:integer ;
+    rdfs:label "record retention period" ;
+    rdfs:comment "Number of years records must be retained" .
+
+#################################################################
+#    Classes
+#################################################################
+
+###  License Types
+
+:License rdf:type owl:Class ;
+    rdfs:label "License" ;
+    rdfs:comment "A license issued under the Illinois Cannabis Regulation and Tax Act" .
+
+:AdultUseCannabisLicense rdf:type owl:Class ;
+    rdfs:subClassOf :License ;
+    rdfs:label "Adult Use Cannabis License" ;
+    rdfs:comment "License for adult-use (recreational) cannabis operations" .
+
+:MedicalCannabisCultivationLicense rdf:type owl:Class ;
+    rdfs:subClassOf :License ;
+    rdfs:label "Medical Cannabis Cultivation License" ;
+    rdfs:comment "License to cultivate medical cannabis" .
+
+:DispensingOrganizationLicense rdf:type owl:Class ;
+    rdfs:subClassOf :License ;
+    rdfs:label "Dispensing Organization License" ;
+    rdfs:comment "License to operate a cannabis dispensary" .
+
+:ConditionalAdultUseDispensingOrganizationLicense rdf:type owl:Class ;
+    rdfs:subClassOf :DispensingOrganizationLicense ;
+    rdfs:label "Conditional Adult Use Dispensing Organization License" ;
+    rdfs:comment "Conditional license for new adult-use dispensaries" .
+
+:CultivationCenterLicense rdf:type owl:Class ;
+    rdfs:subClassOf :License ;
+    rdfs:label "Cultivation Center License" ;
+    rdfs:comment "License to operate a cannabis cultivation center" .
+
+:CraftGrowerLicense rdf:type owl:Class ;
+    rdfs:subClassOf :License ;
+    rdfs:label "Craft Grower License" ;
+    rdfs:comment "License for small-scale craft cannabis cultivation" .
+
+:InfuserOrganizationLicense rdf:type owl:Class ;
+    rdfs:subClassOf :License ;
+    rdfs:label "Infuser Organization License" ;
+    rdfs:comment "License to produce cannabis-infused products" .
+
+:ProcessingOrganizationLicense rdf:type owl:Class ;
+    rdfs:subClassOf :License ;
+    rdfs:label "Processing Organization License" ;
+    rdfs:comment "License to process cannabis into various products" .
+
+:TransporterLicense rdf:type owl:Class ;
+    rdfs:subClassOf :License ;
+    rdfs:label "Transporter License" ;
+    rdfs:comment "License to transport cannabis products" .
+
+:TestingLaboratoryLicense rdf:type owl:Class ;
+    rdfs:subClassOf :License ;
+    rdfs:label "Testing Laboratory License" ;
+    rdfs:comment "License to operate a cannabis testing laboratory" .
+
+###  License Holders and Establishments
+
+:LicenseHolder rdf:type owl:Class ;
+    rdfs:label "License Holder" ;
+    rdfs:comment "An individual or entity that holds a cannabis license" ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasLicense ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] .
+
+:CannabisEstablishment rdf:type owl:Class ;
+    rdfs:subClassOf :LicenseHolder ;
+    rdfs:label "Cannabis Establishment" ;
+    rdfs:comment "A physical location licensed for cannabis operations" ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :locatedIn ;
+        owl:someValuesFrom :Location
+    ] .
+
+:Dispensary rdf:type owl:Class ;
+    rdfs:subClassOf :CannabisEstablishment ;
+    rdfs:label "Dispensary" ;
+    rdfs:comment "A retail establishment for selling cannabis products" ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasLicense ;
+        owl:someValuesFrom :DispensingOrganizationLicense
+    ] .
+
+:AdultUseDispensary rdf:type owl:Class ;
+    rdfs:subClassOf :Dispensary ;
+    rdfs:label "Adult Use Dispensary" ;
+    rdfs:comment "Dispensary authorized to sell to adult-use consumers" .
+
+:MedicalDispensary rdf:type owl:Class ;
+    rdfs:subClassOf :Dispensary ;
+    rdfs:label "Medical Dispensary" ;
+    rdfs:comment "Dispensary authorized to sell to medical cannabis patients" .
+
+:CultivationCenter rdf:type owl:Class ;
+    rdfs:subClassOf :CannabisEstablishment ;
+    rdfs:label "Cultivation Center" ;
+    rdfs:comment "Facility for growing and cultivating cannabis" ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasLicense ;
+        owl:someValuesFrom :CultivationCenterLicense
+    ] .
+
+:CraftGrower rdf:type owl:Class ;
+    rdfs:subClassOf :CannabisEstablishment ;
+    rdfs:label "Craft Grower" ;
+    rdfs:comment "Small-scale cannabis cultivation operation" ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :cultivationAreaSize ;
+        owl:maxInclusive "14000"^^xsd:decimal
+    ] .
+
+:InfuserOrganization rdf:type owl:Class ;
+    rdfs:subClassOf :CannabisEstablishment ;
+    rdfs:label "Infuser Organization" ;
+    rdfs:comment "Facility that creates cannabis-infused products" .
+
+:ProcessingOrganization rdf:type owl:Class ;
+    rdfs:subClassOf :CannabisEstablishment ;
+    rdfs:label "Processing Organization" ;
+    rdfs:comment "Facility that processes raw cannabis" .
+
+:Transporter rdf:type owl:Class ;
+    rdfs:subClassOf :LicenseHolder ;
+    rdfs:label "Transporter" ;
+    rdfs:comment "Licensed entity authorized to transport cannabis" .
+
+:TestingLaboratory rdf:type owl:Class ;
+    rdfs:subClassOf :CannabisEstablishment ;
+    rdfs:label "Testing Laboratory" ;
+    rdfs:comment "Laboratory authorized to test cannabis products" .
+
+###  Regulatory Authorities
+
+:RegulatoryAuthority rdf:type owl:Class ;
+    rdfs:label "Regulatory Authority" ;
+    rdfs:comment "Government agency with regulatory authority over cannabis" .
+
+:DepartmentOfAgriculture rdf:type owl:Class ;
+    rdfs:subClassOf :RegulatoryAuthority ;
+    rdfs:label "Department of Agriculture" ;
+    rdfs:comment "Illinois Department of Agriculture - regulates cultivation" .
+
+:DepartmentOfFinancialAndProfessionalRegulation rdf:type owl:Class ;
+    rdfs:subClassOf :RegulatoryAuthority ;
+    rdfs:label "Department of Financial and Professional Regulation" ;
+    rdfs:comment "IDFPR - regulates dispensaries and processing" .
+
+:DepartmentOfPublicHealth rdf:type owl:Class ;
+    rdfs:subClassOf :RegulatoryAuthority ;
+    rdfs:label "Department of Public Health" ;
+    rdfs:comment "IDPH - regulates medical cannabis program" .
+
+###  Products
+
+:CannabisProduct rdf:type owl:Class ;
+    rdfs:label "Cannabis Product" ;
+    rdfs:comment "A product containing cannabis or cannabis derivatives" ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasTestResult ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] .
+
+:CannabisFlower rdf:type owl:Class ;
+    rdfs:subClassOf :CannabisProduct ;
+    rdfs:label "Cannabis Flower" ;
+    rdfs:comment "Raw cannabis flower for consumption" .
+
+:CannabisConcentrate rdf:type owl:Class ;
+    rdfs:subClassOf :CannabisProduct ;
+    rdfs:label "Cannabis Concentrate" ;
+    rdfs:comment "Concentrated cannabis extract" .
+
+:CannabisInfusedProduct rdf:type owl:Class ;
+    rdfs:subClassOf :CannabisProduct ;
+    rdfs:label "Cannabis Infused Product" ;
+    rdfs:comment "Product infused with cannabis or cannabis derivatives" .
+
+:Edible rdf:type owl:Class ;
+    rdfs:subClassOf :CannabisInfusedProduct ;
+    rdfs:label "Edible" ;
+    rdfs:comment "Cannabis-infused food or beverage" .
+
+:Topical rdf:type owl:Class ;
+    rdfs:subClassOf :CannabisInfusedProduct ;
+    rdfs:label "Topical" ;
+    rdfs:comment "Cannabis-infused topical product" .
+
+:Tincture rdf:type owl:Class ;
+    rdfs:subClassOf :CannabisInfusedProduct ;
+    rdfs:label "Tincture" ;
+    rdfs:comment "Cannabis tincture or sublingual product" .
+
+:Vaporizer rdf:type owl:Class ;
+    rdfs:subClassOf :CannabisProduct ;
+    rdfs:label "Vaporizer" ;
+    rdfs:comment "Cannabis vaporizer cartridge or device" .
+
+###  Cannabinoids
+
+:Cannabinoid rdf:type owl:Class ;
+    rdfs:label "Cannabinoid" ;
+    rdfs:comment "Active compound found in cannabis" .
+
+:THC rdf:type owl:Class ;
+    rdfs:subClassOf :Cannabinoid ;
+    rdfs:label "THC" ;
+    rdfs:comment "Delta-9-tetrahydrocannabinol - primary psychoactive compound" .
+
+:CBD rdf:type owl:Class ;
+    rdfs:subClassOf :Cannabinoid ;
+    rdfs:label "CBD" ;
+    rdfs:comment "Cannabidiol - non-psychoactive compound" .
+
+:THCA rdf:type owl:Class ;
+    rdfs:subClassOf :Cannabinoid ;
+    rdfs:label "THCA" ;
+    rdfs:comment "Tetrahydrocannabinolic acid - precursor to THC" .
+
+:CBDA rdf:type owl:Class ;
+    rdfs:subClassOf :Cannabinoid ;
+    rdfs:label "CBDA" ;
+    rdfs:comment "Cannabidiolic acid - precursor to CBD" .
+
+###  Testing and Compliance
+
+:TestResult rdf:type owl:Class ;
+    rdfs:label "Test Result" ;
+    rdfs:comment "Laboratory test result for cannabis product" ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :performedBy ;
+        owl:someValuesFrom :TestingLaboratory
+    ] .
+
+:PotencyTest rdf:type owl:Class ;
+    rdfs:subClassOf :TestResult ;
+    rdfs:label "Potency Test" ;
+    rdfs:comment "Test measuring cannabinoid content" .
+
+:ContaminantTest rdf:type owl:Class ;
+    rdfs:subClassOf :TestResult ;
+    rdfs:label "Contaminant Test" ;
+    rdfs:comment "Test for pesticides, molds, and other contaminants" .
+
+:MicrobiologicalTest rdf:type owl:Class ;
+    rdfs:subClassOf :TestResult ;
+    rdfs:label "Microbiological Test" ;
+    rdfs:comment "Test for microbial contaminants" .
+
+:ComplianceRequirement rdf:type owl:Class ;
+    rdfs:label "Compliance Requirement" ;
+    rdfs:comment "Regulatory compliance requirement for license holders" .
+
+:RecordKeepingRequirement rdf:type owl:Class ;
+    rdfs:subClassOf :ComplianceRequirement ;
+    rdfs:label "Record Keeping Requirement" ;
+    rdfs:comment "Requirement to maintain specific records" ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :recordRetentionPeriod ;
+        owl:minInclusive "5"^^xsd:integer
+    ] .
+
+:SecurityRequirement rdf:type owl:Class ;
+    rdfs:subClassOf :ComplianceRequirement ;
+    rdfs:label "Security Requirement" ;
+    rdfs:comment "Physical and operational security requirements" .
+
+:PackagingRequirement rdf:type owl:Class ;
+    rdfs:subClassOf :ComplianceRequirement ;
+    rdfs:label "Packaging Requirement" ;
+    rdfs:comment "Child-resistant and tamper-evident packaging requirements" .
+
+:LabelingRequirement rdf:type owl:Class ;
+    rdfs:subClassOf :ComplianceRequirement ;
+    rdfs:label "Labeling Requirement" ;
+    rdfs:comment "Product labeling and disclosure requirements" .
+
+:TrackingSystem rdf:type owl:Class ;
+    rdfs:label "Tracking System" ;
+    rdfs:comment "Seed-to-sale tracking system for cannabis products" .
+
+###  Violations and Penalties
+
+:Violation rdf:type owl:Class ;
+    rdfs:label "Violation" ;
+    rdfs:comment "Violation of cannabis regulations" .
+
+:MinorViolation rdf:type owl:Class ;
+    rdfs:subClassOf :Violation ;
+    rdfs:label "Minor Violation" ;
+    rdfs:comment "Minor regulatory violation" .
+
+:MajorViolation rdf:type owl:Class ;
+    rdfs:subClassOf :Violation ;
+    rdfs:label "Major Violation" ;
+    rdfs:comment "Major regulatory violation" .
+
+:CriticalViolation rdf:type owl:Class ;
+    rdfs:subClassOf :Violation ;
+    rdfs:label "Critical Violation" ;
+    rdfs:comment "Critical violation threatening public safety" .
+
+:Penalty rdf:type owl:Class ;
+    rdfs:label "Penalty" ;
+    rdfs:comment "Penalty imposed for violation" .
+
+:MonetaryFine rdf:type owl:Class ;
+    rdfs:subClassOf :Penalty ;
+    rdfs:label "Monetary Fine" ;
+    rdfs:comment "Monetary fine penalty" ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :fineAmount ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] .
+
+:LicenseSuspension rdf:type owl:Class ;
+    rdfs:subClassOf :Penalty ;
+    rdfs:label "License Suspension" ;
+    rdfs:comment "Temporary suspension of license" .
+
+:LicenseRevocation rdf:type owl:Class ;
+    rdfs:subClassOf :Penalty ;
+    rdfs:label "License Revocation" ;
+    rdfs:comment "Permanent revocation of license" .
+
+###  Consumers
+
+:Consumer rdf:type owl:Class ;
+    rdfs:label "Consumer" ;
+    rdfs:comment "Person who purchases cannabis products" ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :minimumAge ;
+        owl:minInclusive "21"^^xsd:integer
+    ] .
+
+:AdultUseConsumer rdf:type owl:Class ;
+    rdfs:subClassOf :Consumer ;
+    rdfs:label "Adult Use Consumer" ;
+    rdfs:comment "Consumer purchasing adult-use cannabis" ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :purchaseLimit ;
+        owl:maxInclusive "30"^^xsd:decimal
+    ] .
+
+:IllinoisResident rdf:type owl:Class ;
+    rdfs:subClassOf :AdultUseConsumer ;
+    rdfs:label "Illinois Resident" ;
+    rdfs:comment "Illinois resident purchasing adult-use cannabis" ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :purchaseLimit ;
+        owl:hasValue "30"^^xsd:decimal
+    ] .
+
+:NonIllinoisResident rdf:type owl:Class ;
+    rdfs:subClassOf :AdultUseConsumer ;
+    rdfs:label "Non-Illinois Resident" ;
+    rdfs:comment "Out-of-state resident purchasing adult-use cannabis" ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :purchaseLimit ;
+        owl:hasValue "15"^^xsd:decimal
+    ] .
+
+:MedicalCannabisPatient rdf:type owl:Class ;
+    rdfs:subClassOf :Consumer ;
+    rdfs:label "Medical Cannabis Patient" ;
+    rdfs:comment "Registered medical cannabis patient" .
+
+:QualifyingPatient rdf:type owl:Class ;
+    rdfs:subClassOf :MedicalCannabisPatient ;
+    rdfs:label "Qualifying Patient" ;
+    rdfs:comment "Patient with qualifying medical condition" .
+
+:DesignatedCaregiver rdf:type owl:Class ;
+    rdfs:subClassOf :Consumer ;
+    rdfs:label "Designated Caregiver" ;
+    rdfs:comment "Caregiver authorized to purchase for patient" .
+
+###  Identification
+
+:Identification rdf:type owl:Class ;
+    rdfs:label "Identification" ;
+    rdfs:comment "Valid identification document" .
+
+:GovernmentIssuedID rdf:type owl:Class ;
+    rdfs:subClassOf :Identification ;
+    rdfs:label "Government Issued ID" ;
+    rdfs:comment "Government-issued identification document" .
+
+:MedicalCannabisCard rdf:type owl:Class ;
+    rdfs:subClassOf :Identification ;
+    rdfs:label "Medical Cannabis Card" ;
+    rdfs:comment "State-issued medical cannabis registry card" .
+
+###  Location and Zoning
+
+:Location rdf:type owl:Class ;
+    rdfs:label "Location" ;
+    rdfs:comment "Physical location or address" .
+
+:Municipality rdf:type owl:Class ;
+    rdfs:subClassOf :Location ;
+    rdfs:label "Municipality" ;
+    rdfs:comment "City, town, or village" .
+
+:County rdf:type owl:Class ;
+    rdfs:subClassOf :Location ;
+    rdfs:label "County" ;
+    rdfs:comment "County jurisdiction" .
+
+:ZoningRestriction rdf:type owl:Class ;
+    rdfs:label "Zoning Restriction" ;
+    rdfs:comment "Zoning or location restriction for cannabis establishments" .
+
+:SchoolProximityRestriction rdf:type owl:Class ;
+    rdfs:subClassOf :ZoningRestriction ;
+    rdfs:label "School Proximity Restriction" ;
+    rdfs:comment "Distance requirement from schools" ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :minimumDistance ;
+        owl:minInclusive "1500"^^xsd:integer
+    ] .
+
+:DaycareProximityRestriction rdf:type owl:Class ;
+    rdfs:subClassOf :ZoningRestriction ;
+    rdfs:label "Daycare Proximity Restriction" ;
+    rdfs:comment "Distance requirement from daycare facilities" .
+
+###  Taxation
+
+:TaxRequirement rdf:type owl:Class ;
+    rdfs:label "Tax Requirement" ;
+    rdfs:comment "Tax imposed on cannabis products" .
+
+:CultivatorsExciseTax rdf:type owl:Class ;
+    rdfs:subClassOf :TaxRequirement ;
+    rdfs:label "Cultivators Excise Tax" ;
+    rdfs:comment "Tax on cultivators based on product type" .
+
+:PurchasersExciseTax rdf:type owl:Class ;
+    rdfs:subClassOf :TaxRequirement ;
+    rdfs:label "Purchasers Excise Tax" ;
+    rdfs:comment "Tax on retail sales based on THC content" .
+
+:LowTHCTax rdf:type owl:Class ;
+    rdfs:subClassOf :PurchasersExciseTax ;
+    rdfs:label "Low THC Tax" ;
+    rdfs:comment "10% tax on products with THC under 35%" ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :taxRate ;
+        owl:hasValue "10"^^xsd:decimal
+    ] .
+
+:MediumTHCTax rdf:type owl:Class ;
+    rdfs:subClassOf :PurchasersExciseTax ;
+    rdfs:label "Medium THC Tax" ;
+    rdfs:comment "20% tax on infused products" ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :taxRate ;
+        owl:hasValue "20"^^xsd:decimal
+    ] .
+
+:HighTHCTax rdf:type owl:Class ;
+    rdfs:subClassOf :PurchasersExciseTax ;
+    rdfs:label "High THC Tax" ;
+    rdfs:comment "25% tax on products with THC over 35%" ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :taxRate ;
+        owl:hasValue "25"^^xsd:decimal
+    ] .
+
+:RetailSalesTax rdf:type owl:Class ;
+    rdfs:subClassOf :TaxRequirement ;
+    rdfs:label "Retail Sales Tax" ;
+    rdfs:comment "Standard state and local sales tax" .
+
+###  Social Equity
+
+:SocialEquityApplicant rdf:type owl:Class ;
+    rdfs:label "Social Equity Applicant" ;
+    rdfs:comment "Applicant qualifying for social equity provisions" .
+
+:SocialEquityProvision rdf:type owl:Class ;
+    rdfs:label "Social Equity Provision" ;
+    rdfs:comment "Provision supporting social equity in cannabis industry" .
+
+:ConditionalLicensing rdf:type owl:Class ;
+    rdfs:subClassOf :SocialEquityProvision ;
+    rdfs:label "Conditional Licensing" ;
+    rdfs:comment "Conditional license for social equity applicants" .
+
+:LowInterestLoan rdf:type owl:Class ;
+    rdfs:subClassOf :SocialEquityProvision ;
+    rdfs:label "Low Interest Loan" ;
+    rdfs:comment "Low-interest loan program for social equity applicants" .
+
+:TechnicalAssistance rdf:type owl:Class ;
+    rdfs:subClassOf :SocialEquityProvision ;
+    rdfs:label "Technical Assistance" ;
+    rdfs:comment "Technical assistance program for social equity applicants" .
+
+:DisproportionatelyImpactedArea rdf:type owl:Class ;
+    rdfs:label "Disproportionately Impacted Area" ;
+    rdfs:comment "Area disproportionately impacted by cannabis prohibition" .
+
+###  Operating Agreement
+
+:OperatingAgreement rdf:type owl:Class ;
+    rdfs:label "Operating Agreement" ;
+    rdfs:comment "Agreement governing cannabis business operations" .
+
+:OwnershipInterest rdf:type owl:Class ;
+    rdfs:label "Ownership Interest" ;
+    rdfs:comment "Ownership stake in cannabis business" .
+
+:PrincipalOfficer rdf:type owl:Class ;
+    rdfs:label "Principal Officer" ;
+    rdfs:comment "Principal officer of cannabis organization" .
+
+:BoardMember rdf:type owl:Class ;
+    rdfs:label "Board Member" ;
+    rdfs:comment "Member of organization board" .
+
+#################################################################
+#    Class Restrictions and Axioms
+#################################################################
+
+### License must have exactly one issuing authority
+:License owl:equivalentClass [
+    rdf:type owl:Restriction ;
+    owl:onProperty :issuedBy ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass :RegulatoryAuthority
+] .
+
+### Cannabis establishments must be located somewhere
+:CannabisEstablishment rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :locatedIn ;
+    owl:minCardinality "1"^^xsd:nonNegativeInteger
+] .
+
+### Products must pass testing before sale
+:CannabisProduct rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :hasTestResult ;
+    owl:someValuesFrom [
+        rdf:type owl:Restriction ;
+        owl:onProperty :passedTest ;
+        owl:hasValue "true"^^xsd:boolean
+    ]
+] .
+
+### Medical dispensaries can only sell to medical patients
+:MedicalDispensary rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :sellsTo ;
+    owl:allValuesFrom :MedicalCannabisPatient
+] .
+
+### Adult use dispensaries sell to adult consumers
+:AdultUseDispensary rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :sellsTo ;
+    owl:allValuesFrom :AdultUseConsumer
+] .
+
+### Violations must result in some penalty
+:Violation rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :resultedInPenalty ;
+    owl:minCardinality "1"^^xsd:nonNegativeInteger
+] .
+
+### Critical violations must result in license suspension or revocation
+:CriticalViolation rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :resultedInPenalty ;
+    owl:someValuesFrom [
+        rdf:type owl:Class ;
+        owl:unionOf ( :LicenseSuspension :LicenseRevocation )
+    ]
+] .
+
+### Craft growers limited to 14,000 square feet
+:CraftGrower rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :cultivationAreaSize ;
+    owl:maxInclusive "14000"^^xsd:decimal
+] .
+
+### Illinois residents can purchase up to 30 grams
+:IllinoisResident rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :purchaseLimit ;
+    owl:hasValue "30"^^xsd:decimal
+] .
+
+### Non-residents limited to 15 grams
+:NonIllinoisResident rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :purchaseLimit ;
+    owl:hasValue "15"^^xsd:decimal
+] .
+
+### All consumers must be at least 21 years old (adult use) or have medical card
+:Consumer rdfs:subClassOf [
+    rdf:type owl:Class ;
+    owl:unionOf (
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty :minimumAge ;
+            owl:minInclusive "21"^^xsd:integer
+        ]
+        :MedicalCannabisPatient
+    )
+] .
+
+### Records must be kept for at least 5 years
+:RecordKeepingRequirement rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :recordRetentionPeriod ;
+    owl:minInclusive "5"^^xsd:integer
+] .
+
+#################################################################
+#    Disjoint Classes
+#################################################################
+
+:AdultUseCannabisLicense owl:disjointWith :MedicalCannabisCultivationLicense .
+:AdultUseDispensary owl:disjointWith :MedicalDispensary .
+:IllinoisResident owl:disjointWith :NonIllinoisResident .
+:MinorViolation owl:disjointWith :MajorViolation , :CriticalViolation .
+:MajorViolation owl:disjointWith :CriticalViolation .
+
+#################################################################
+#    End of Ontology
+#################################################################
